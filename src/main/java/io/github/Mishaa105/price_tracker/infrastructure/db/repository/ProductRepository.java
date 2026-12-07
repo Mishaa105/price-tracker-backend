@@ -88,6 +88,8 @@ public interface ProductRepository extends JpaRepository<Product, String>
             nativeQuery = true)
     List<String> getProductIdsForMainPage(@Param(("yearAgoDate")) String yearAgoDate);
 
+    //Временно на главной странице только доллары
+
     @Query("SELECT new io.github.Mishaa105.price_tracker.dto.product_card.CurrentPriceDto(cp.discountPrice, " +
             "cp.originalPrice, b.brand, c.currency) FROM Product p " +
             "LEFT JOIN p.currentPrices cp LEFT JOIN cp.offerBrand b LEFT JOIN cp.priceCurrencyCode c WHERE p.productId = :productId")
