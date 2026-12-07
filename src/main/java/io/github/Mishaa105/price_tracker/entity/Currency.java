@@ -10,6 +10,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "currencies")
@@ -46,4 +47,7 @@ public class Currency
 
     @OneToMany(mappedBy = "priceCurrencyCode")
     private List<Price> allPrices;
+
+    @OneToMany(mappedBy = "currencyId", cascade = CascadeType.REMOVE)
+    private Set<Notification> notification;
 }
