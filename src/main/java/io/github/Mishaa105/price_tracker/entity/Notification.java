@@ -16,6 +16,11 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class Notification
 {
+    public Notification(String brand, String currency, Integer oldPrice, Integer newPrice)
+    {
+        this.brand = brand;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -26,15 +31,6 @@ public class Notification
 
     @Column
     private String brand;
-
-    @Column
-    private String currency;
-
-    @Column(nullable = false)
-    private Integer oldPrice;
-
-    @Column(nullable = false)
-    private Integer newPrice;
 
     @Column(nullable = false)
     @ColumnDefault("false")
@@ -47,4 +43,10 @@ public class Notification
     @ManyToOne
     @JoinColumn(name = "product_id")
     private Product productId;
+
+    @ManyToOne
+    @JoinColumn(name = "currency_id")
+    private Currency currencyId;
+
+
 }

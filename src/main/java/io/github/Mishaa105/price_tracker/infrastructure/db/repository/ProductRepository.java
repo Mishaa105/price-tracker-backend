@@ -77,8 +77,15 @@ public interface ProductRepository extends JpaRepository<Product, String>
             "LEFT JOIN p.currentPrices cp LEFT JOIN cp.offerBrand b LEFT JOIN cp.priceCurrencyCode c LEFT JOIN cp.offer o WHERE p.productId = :productId")
     List<CurrentPricePoint> getProductCurrentPrices(@Param("productId") String productId);
 
-    @Query(value = "SELECT p.product_id FROM products p WHERE ratings_count > 1000 " +
-            "AND p.release_date >= :yearAgoDate ORDER BY p.release_date DESC LIMIT 48", nativeQuery = true)
+    @Query(value = "SELECT p.product_id FROM products p " +
+            "WHERE p.ratings_count > 1000 " +
+            "AND p.release_date >= :yearAgoDate " +
+            "AND EXISTS (SELECT 1 FROM current_prices cp " +
+            "JOIN currencies c ON c.id = cp.currency_id " +
+            "WHERE cp.product_id = p.product_id " +
+            "AND c.currency = 'USD') " +
+            "ORDER BY p.release_date DESC LIMIT 48",
+            nativeQuery = true)
     List<String> getProductIdsForMainPage(@Param(("yearAgoDate")) String yearAgoDate);
 
     @Query("SELECT new io.github.Mishaa105.price_tracker.dto.product_card.CurrentPriceDto(cp.discountPrice, " +
