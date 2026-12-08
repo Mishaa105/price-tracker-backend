@@ -1,0 +1,178 @@
+{
+  "info": {
+    "_postman_id": "61d88d37-6386-4af3-9036-f5c909d82a3c",
+    "name": "Generated API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53349433"
+  },
+  "item": [
+    {
+      "name": "testGetHomepage",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "let jsonData = {}; try { jsonData = pm.response.json(); } catch (e) { console.warn(\"Response body is not valid JSON\"); }",
+              "pm.test(\"Homepage is a non-empty array\", function () { pm.expect(jsonData).to.be.an('array').and.to.have.length.of.at.least(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/homepage",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "homepage"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "testSearchGamesByName",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "let jsonData = {}; try { jsonData = pm.response.json(); } catch (e) { console.warn(\"Response body is not valid JSON\"); }",
+              "pm.test(\"Search results are a non-empty array\", function () { pm.expect(jsonData).to.be.an('array').and.to.have.length.of.at.least(1); });",
+              "pm.test(\"Search results match the query\", function () { jsonData.forEach(item => pm.expect(item.name).to.include('007')); });",
+              "pm.test(\"Extract and save productId\", function () {",
+              "    const productId = jsonData[0].productId;",
+              "",
+              "    pm.expect(productId).to.be.a('string').and.not.be.empty;",
+              "    pm.collectionVariables.set('productId', productId);",
+              "    pm.collectionVariables.set('productName', jsonData[0].name);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/search?query=007",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "007"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "testGetGamePage",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "let jsonData = {}; try { jsonData = pm.response.json(); } catch (e) { console.warn(\"Response body is not valid JSON\"); }",
+              "pm.test(\"Product page response matches the selected product\", function () {",
+              "    pm.expect(jsonData.name)",
+              "        .to.equal(pm.collectionVariables.get('productName'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/page?productId={{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "products",
+            "page"
+          ],
+          "query": [
+            {
+              "key": "productId",
+              "value": "{{productId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "testGetCurrencyExchangeRates",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "let jsonData = {}; try { jsonData = pm.response.json(); } catch (e) { console.warn(\"Response body is not valid JSON\"); }",
+              "pm.test(\"Currency rates are a non-empty array\", function () { pm.expect(jsonData).to.be.an('array').and.to.have.length.of.at.least(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/currencies/rates",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "currencies",
+            "rates"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "productName",
+      "value": ""
+    }
+  ]
+}
