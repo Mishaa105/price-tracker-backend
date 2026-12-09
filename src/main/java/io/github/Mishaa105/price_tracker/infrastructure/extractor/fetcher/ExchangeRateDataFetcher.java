@@ -24,7 +24,8 @@ public class ExchangeRateDataFetcher
     {
         String rawJson = getRawExchangeRates();
 
-        return mapper.readValue(rawJson, new TypeReference<>() {});
+        return mapper.readValue(rawJson, new TypeReference<>() {
+        });
     }
 
     private String getRawExchangeRates()
@@ -32,6 +33,6 @@ public class ExchangeRateDataFetcher
         LocalDate date = LocalDate.now();
         String formattedDate = date.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
 
-        return  frankfurterClient.getExchangeRatesData(formattedDate);
+        return frankfurterClient.getExchangeRatesData(formattedDate);
     }
 }

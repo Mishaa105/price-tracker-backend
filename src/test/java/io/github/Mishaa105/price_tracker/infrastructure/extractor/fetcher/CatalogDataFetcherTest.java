@@ -7,11 +7,13 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class CatalogDataFetcherTest {
+class CatalogDataFetcherTest
+{
     private final CatalogDataFetcher fetcher = new CatalogDataFetcher(new ObjectMapper());
 
     @Test
-    void catalogExtractsProductIdsFromConceptsAndSkipsMissingIds() {
+    void catalogExtractsProductIdsFromConceptsAndSkipsMissingIds()
+    {
         String response = """
                 {"data":{"categoryGridRetrieve":{"concepts":[
                   {"id":"concept-1","products":[{"id":"game-1"},null,{},{"id":"game-2"}]},
@@ -26,7 +28,8 @@ class CatalogDataFetcherTest {
     }
 
     @Test
-    void catalogReadsProductsWhenConceptsAreEmpty() {
+    void catalogReadsProductsWhenConceptsAreEmpty()
+    {
         String response = """
                 {"data":{"categoryGridRetrieve":{"concepts":[],"products":[{"id":"game-1"}]}}}
                 """;
@@ -37,7 +40,8 @@ class CatalogDataFetcherTest {
     }
 
     @Test
-    void catalogReturnsEmptyListForLastPage() {
+    void catalogReturnsEmptyListForLastPage()
+    {
         String response = """
                 {"data":{"categoryGridRetrieve":{"concepts":[],"products":[]}}}
                 """;

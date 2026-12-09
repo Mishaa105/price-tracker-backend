@@ -68,7 +68,8 @@ class UserCrudServiceTest
         when(usersRepository.findById(userId)).thenReturn(Optional.of(user));
         when(usersRepository.existsByEmail(takenEmail)).thenReturn(true);
 
-        assertThatThrownBy(() -> userCrudService.updateUserEmail(userId, takenEmail)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> userCrudService.updateUserEmail(userId, takenEmail))
+                .isInstanceOf(IllegalArgumentException.class);
 
         assertThat(user.getEmail()).isEqualTo("player@example.com");
         verify(usersRepository, never()).save(any(Users.class));
@@ -93,7 +94,8 @@ class UserCrudServiceTest
         String oversizedPassword = "я".repeat(37);
         when(usersRepository.findById(userId)).thenReturn(Optional.of(user));
 
-        assertThatThrownBy(() -> userCrudService.updateUserPassword(userId, oversizedPassword)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> userCrudService.updateUserPassword(userId, oversizedPassword))
+                .isInstanceOf(IllegalArgumentException.class);
 
         verifyNoInteractions(passwordEncoder);
         verify(usersRepository, never()).save(any(Users.class));

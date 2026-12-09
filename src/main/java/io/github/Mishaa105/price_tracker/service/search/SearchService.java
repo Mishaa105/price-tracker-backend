@@ -21,8 +21,7 @@ public class SearchService implements ProductSearchEngine
         try
         {
             return psStoreProductSearchEngine.search(query);
-        }
-        catch (Exception e)
+        } catch (Exception e)
         {
             log.warn("Ошибка при поиске через PS store engine: {}. Используем db engine ", e.getMessage());
             return dbProductSearchEngine.search(query);

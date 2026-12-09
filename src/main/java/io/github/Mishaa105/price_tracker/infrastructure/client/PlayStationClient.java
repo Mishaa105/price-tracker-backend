@@ -17,10 +17,7 @@ public class PlayStationClient
 
     public String getData(String url, String locale)
     {
-        return restClient.get()
-                .uri(URI.create(url))
-                .header("x-psn-store-locale-override", locale)
-                .retrieve()
+        return restClient.get().uri(URI.create(url)).header("x-psn-store-locale-override", locale).retrieve()
                 .body(String.class);
     }
 }

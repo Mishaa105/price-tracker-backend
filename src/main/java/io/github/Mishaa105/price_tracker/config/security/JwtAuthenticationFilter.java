@@ -16,9 +16,9 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
-import java.util.List;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -28,7 +28,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter
     private final JwtService jwtService;
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain) throws ServletException, IOException
+    protected void doFilterInternal(HttpServletRequest request, @NonNull HttpServletResponse response,
+            @NonNull FilterChain filterChain) throws ServletException, IOException
     {
 
         String header = request.getHeader("Authorization");
@@ -50,15 +51,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter
 
             userId = UUID.fromString(claims.getSubject());
             userRole = Role.valueOf(claims.get("role", String.class));
-        }
-        catch (JwtException | IllegalArgumentException e)
+        } catch (JwtException | IllegalArgumentException e)
         {
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
             return;
         }
 
-        Authentication authentication = new UsernamePasswordAuthenticationToken
-                (userId, null, List.of(new SimpleGrantedAuthority("ROLE_" + userRole.name())));
+        Authentication authentication = new UsernamePasswordAuthenticationToken(userId, null,
+                List.of(new SimpleGrantedAuthority("ROLE_" + userRole.name())));
 
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);

@@ -31,13 +31,11 @@ public class JsoupClient
 
         String tag = switch (requestType)
         {
-            case SEARCH ->
-            {
+            case SEARCH -> {
                 log.info("Режим вывода страницы поиска");
                 yield "search/";
             }
-            case PRODUCT ->
-            {
+            case PRODUCT -> {
                 log.info("Режим вывода страницы продукта");
                 yield "product/";
             }
@@ -61,39 +59,33 @@ public class JsoupClient
             Document htmlDoc = response.parse();
             log.info("Html файл успешно загружен");
             return htmlDoc;
-        }
-        catch (org.jsoup.HttpStatusException e)
+        } catch (org.jsoup.HttpStatusException e)
         {
             int statusCode = e.getStatusCode();
-            if(statusCode >= 400 && statusCode <= 499)
+            if (statusCode >= 400 && statusCode <= 499)
             {
-                if(statusCode == 404)
+                if (statusCode == 404)
                 {
                     log.error("Игра с ID {} не найдена (крайний случай)", request);
-                }
-                else
+                } else
                 {
                     log.error("Ошибка {} на стороне клиента по адресу {}", statusCode, url);
                 }
-            }
-            else if(statusCode >= 500 && statusCode <= 599)
+            } else if (statusCode >= 500 && statusCode <= 599)
             {
                 log.warn("Ошибка {} на стороне PlayStation. Нужно подождать", statusCode);
-            }
-            else
+            } else
             {
                 log.error("Неожиданная ошибка {}", statusCode);
             }
-        }
-        catch (java.net.ConnectException e)
+        } catch (java.net.ConnectException e)
         {
             log.error("Нет подключения к интернету");
-        }
-        catch (IOException e)
+        } catch (IOException e)
         {
             log.error("IOException при загрузке html файла по адресу {}", url, e);
         }
-    
+
         return null;
     }
 }

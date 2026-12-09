@@ -38,7 +38,8 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class PlayStationDataUpdateServiceTest {
+class PlayStationDataUpdateServiceTest
+{
     @Mock
     private CatalogDataFetcher catalogDataFetcher;
 
@@ -67,7 +68,8 @@ class PlayStationDataUpdateServiceTest {
     private PlayStationDataUpdateService updateService;
 
     @Test
-    void updatePaginatesAndSavesOnlyCompleteUniqueProducts() {
+    void updatePaginatesAndSavesOnlyCompleteUniqueProducts()
+    {
         String locale = Regions.US.getLocaleHeaderCode();
         String region = Regions.US.getRegionCode();
         String firstId = "game-first-001";
@@ -79,12 +81,12 @@ class PlayStationDataUpdateServiceTest {
         var incompleteResponse = new ProductResponse(null, null, null, null, null);
         var firstBatch = List.of(new ProductAggregate());
         var secondBatch = List.of(new ProductAggregate());
-        when(urlBuilder.buildProductsUrl(ProductTypeEnum.PS5, PlatformEnum.PS5,
-                SortByEnum.NAME_A_Z, GenreEnum.ACTION, 1000, 0)).thenReturn("first-url");
-        when(urlBuilder.buildProductsUrl(ProductTypeEnum.PS5, PlatformEnum.PS5,
-                SortByEnum.NAME_A_Z, GenreEnum.ACTION, 1000, 1000)).thenReturn("second-url");
-        when(urlBuilder.buildProductsUrl(ProductTypeEnum.PS5, PlatformEnum.PS5,
-                SortByEnum.NAME_A_Z, GenreEnum.ACTION, 1000, 2000)).thenReturn("last-url");
+        when(urlBuilder.buildProductsUrl(ProductTypeEnum.PS5, PlatformEnum.PS5, SortByEnum.NAME_A_Z, GenreEnum.ACTION,
+                1000, 0)).thenReturn("first-url");
+        when(urlBuilder.buildProductsUrl(ProductTypeEnum.PS5, PlatformEnum.PS5, SortByEnum.NAME_A_Z, GenreEnum.ACTION,
+                1000, 1000)).thenReturn("second-url");
+        when(urlBuilder.buildProductsUrl(ProductTypeEnum.PS5, PlatformEnum.PS5, SortByEnum.NAME_A_Z, GenreEnum.ACTION,
+                1000, 2000)).thenReturn("last-url");
         when(playStationClient.getData(any(), anyString())).thenReturn("empty-response");
         when(playStationClient.getData("first-url", locale)).thenReturn("first-response");
         when(playStationClient.getData("second-url", locale)).thenReturn("second-response");
@@ -121,10 +123,9 @@ class PlayStationDataUpdateServiceTest {
         verifyNoMoreInteractions(batchSaver);
     }
 
-    private static ProductResponse completeResponse(String productId) {
-        return new ProductResponse(new ProductOfferResponse(
-                new Args(productId), null),
-                new ProductMediaResponse(null), new ProductMetadataResponse(null),
-                new ProductGenresResponse(null), new ProductLanguagesResponse(null));
+    private static ProductResponse completeResponse(String productId)
+    {
+        return new ProductResponse(new ProductOfferResponse(new Args(productId), null), new ProductMediaResponse(null),
+                new ProductMetadataResponse(null), new ProductGenresResponse(null), new ProductLanguagesResponse(null));
     }
 }

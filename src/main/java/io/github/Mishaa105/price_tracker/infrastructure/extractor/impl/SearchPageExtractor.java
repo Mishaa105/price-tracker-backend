@@ -5,7 +5,6 @@ import io.github.Mishaa105.price_tracker.infrastructure.extractor.AbstractHtmlJs
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
-
 @Component
 public class SearchPageExtractor extends AbstractHtmlJsonExtractor<PlayStationSearchResponse>
 {

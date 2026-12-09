@@ -29,9 +29,11 @@ import java.util.Set;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 
-class BatchBuilderTest {
+class BatchBuilderTest
+{
     @Test
-    void buildBatchLinksRegionalPricesAndPlatformLanguagesToProduct() {
+    void buildBatchLinksRegionalPricesAndPlatformLanguagesToProduct()
+    {
         String productId = "game-first-001";
         var discount = new PriceData(new PriceDto(3999, 1999, "USD", "PS Plus", "2026-12-31"));
         var regular = new PriceData(new PriceDto(14999, null, "PLN", null, null));

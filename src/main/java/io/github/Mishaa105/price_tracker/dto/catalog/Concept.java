@@ -8,7 +8,7 @@ public record Concept(List<Product> products, String id)
 {
     public List<String> getProductsId()
     {
-        if(products != null && !products.isEmpty())
+        if (products != null && !products.isEmpty())
         {
             List<String> ids = new ArrayList<>();
 

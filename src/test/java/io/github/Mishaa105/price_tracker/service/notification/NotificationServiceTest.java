@@ -37,7 +37,8 @@ class NotificationServiceTest
     void readNotificationMarksUsersNotificationAsRead()
     {
         var notification = new Notification();
-        when(notificationRepository.findByIdAndUserId_UserId(NOTIFICATION_ID, userId)).thenReturn(Optional.of(notification));
+        when(notificationRepository.findByIdAndUserId_UserId(NOTIFICATION_ID, userId))
+                .thenReturn(Optional.of(notification));
 
         notificationService.readNotification(NOTIFICATION_ID, userId);
 
@@ -50,7 +51,9 @@ class NotificationServiceTest
     {
         when(notificationRepository.findByIdAndUserId_UserId(NOTIFICATION_ID, userId)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> notificationService.readNotification(NOTIFICATION_ID, userId)).isInstanceOfSatisfying(ResponseStatusException.class, error -> assertThat(error.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND));
+        assertThatThrownBy(() -> notificationService.readNotification(NOTIFICATION_ID, userId)).isInstanceOfSatisfying(
+                ResponseStatusException.class,
+                error -> assertThat(error.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND));
 
         verify(notificationRepository, never()).save(any(Notification.class));
     }
@@ -70,6 +73,7 @@ class NotificationServiceTest
     {
         when(notificationRepository.deleteByIdAndUserId_UserId(NOTIFICATION_ID, userId)).thenReturn(0L);
 
-        assertThatThrownBy(() -> notificationService.deleteNotification(NOTIFICATION_ID, userId)).isInstanceOf(EntityNotFoundException.class);
+        assertThatThrownBy(() -> notificationService.deleteNotification(NOTIFICATION_ID, userId))
+                .isInstanceOf(EntityNotFoundException.class);
     }
 }

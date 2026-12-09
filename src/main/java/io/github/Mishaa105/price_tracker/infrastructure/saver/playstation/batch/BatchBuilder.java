@@ -2,7 +2,17 @@ package io.github.Mishaa105.price_tracker.infrastructure.saver.playstation.batch
 
 import io.github.Mishaa105.price_tracker.dto.product.ProductResponse;
 import io.github.Mishaa105.price_tracker.dto.product.offer.PriceDto;
-import io.github.Mishaa105.price_tracker.entity.*;
+import io.github.Mishaa105.price_tracker.entity.Brand;
+import io.github.Mishaa105.price_tracker.entity.Currency;
+import io.github.Mishaa105.price_tracker.entity.CurrentPrice;
+import io.github.Mishaa105.price_tracker.entity.Genre;
+import io.github.Mishaa105.price_tracker.entity.Language;
+import io.github.Mishaa105.price_tracker.entity.Offer;
+import io.github.Mishaa105.price_tracker.entity.Platform;
+import io.github.Mishaa105.price_tracker.entity.Price;
+import io.github.Mishaa105.price_tracker.entity.Product;
+import io.github.Mishaa105.price_tracker.entity.Publisher;
+import io.github.Mishaa105.price_tracker.entity.StoreClassification;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -37,11 +47,13 @@ public class BatchBuilder
             String previewUrl = productData.mediaResponse().getPreviewUrl();
             Set<String> genreNames = productData.genresResponse().getGenres();
 
-            Product product = new Product(productId, name, invariantName, previewUrl, description, edition, releaseDate, averageRating, ratingsCount);
+            Product product = new Product(productId, name, invariantName, previewUrl, description, edition, releaseDate,
+                    averageRating, ratingsCount);
             StoreClassification storeClassification = new StoreClassification(productType);
             Publisher publisher = new Publisher(publisherName);
 
-            Set<Platform> platforms = productData.metadataResponse().getPlatforms().stream().map(Platform::new).collect(Collectors.toSet());
+            Set<Platform> platforms = productData.metadataResponse().getPlatforms().stream().map(Platform::new)
+                    .collect(Collectors.toSet());
 
             Set<Language> languages = new HashSet<>();
 

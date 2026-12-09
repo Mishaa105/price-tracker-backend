@@ -9,8 +9,8 @@ public record ProductGenresResponse(GenreCache cache)
 {
     public Set<String> getGenres()
     {
-        return Optional.ofNullable(cache).map(GenreCache::genreData)
-                .map(GenreData::localizedGenres).map(set -> set.stream()
-            .map(LocalizedGenres::value).collect(Collectors.toSet())).orElse(Collections.emptySet());
+        return Optional.ofNullable(cache).map(GenreCache::genreData).map(GenreData::localizedGenres)
+                .map(set -> set.stream().map(LocalizedGenres::value).collect(Collectors.toSet()))
+                .orElse(Collections.emptySet());
     }
 }

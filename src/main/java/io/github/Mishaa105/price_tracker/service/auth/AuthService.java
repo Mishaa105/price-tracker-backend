@@ -38,7 +38,7 @@ public class AuthService
 
         Users user = new Users(email, passwordHash, username, Role.USER);
 
-        //TODO Собственное исключение
+        // TODO Собственное исключение
         if (usersRepository.existsByEmail(email))
         {
             throw new IllegalArgumentException("User with email " + email + " already exists");
@@ -55,14 +55,14 @@ public class AuthService
         String requestPassword = loginRequest.password();
         String jwtToken;
 
-        Users user = usersRepository.findByEmail(requestEmail).orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+        Users user = usersRepository.findByEmail(requestEmail)
+                .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
 
-        if(passwordEncoder.matches(requestPassword, user.getPassword()))
+        if (passwordEncoder.matches(requestPassword, user.getPassword()))
         {
             jwtToken = jwtService.generateJwt(user.getUserId().toString(), user.getRole().name());
             log.info("Jwt successfully received");
-        }
-        else
+        } else
         {
             jwtToken = null;
             log.info("Jwt not received");

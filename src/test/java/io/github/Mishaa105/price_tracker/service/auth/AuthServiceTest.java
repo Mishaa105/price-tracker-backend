@@ -55,7 +55,8 @@ class AuthServiceTest
 
         var savedUser = ArgumentCaptor.forClass(Users.class);
         verify(usersRepository).save(savedUser.capture());
-        assertThat(savedUser.getValue()).extracting(Users::getEmail, Users::getName, Users::getPassword, Users::getRole).containsExactly(EMAIL, "Player", PASSWORD_HASH, Role.USER);
+        assertThat(savedUser.getValue()).extracting(Users::getEmail, Users::getName, Users::getPassword, Users::getRole)
+                .containsExactly(EMAIL, "Player", PASSWORD_HASH, Role.USER);
     }
 
     @Test

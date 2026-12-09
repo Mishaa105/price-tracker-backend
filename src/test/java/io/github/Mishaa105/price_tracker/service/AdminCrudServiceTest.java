@@ -121,7 +121,8 @@ class AdminCrudServiceTest
     {
         when(usersRepository.findByEmail(EMAIL)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> adminCrudService.changeUserRole(EMAIL, Role.ADMIN)).isInstanceOf(BadCredentialsException.class);
+        assertThatThrownBy(() -> adminCrudService.changeUserRole(EMAIL, Role.ADMIN))
+                .isInstanceOf(BadCredentialsException.class);
 
         verify(usersRepository, never()).save(any(Users.class));
     }
@@ -159,7 +160,8 @@ class AdminCrudServiceTest
     {
         when(productRepository.deleteByProductId(PRODUCT_ID)).thenReturn(0);
 
-        assertThatThrownBy(() -> adminCrudService.deleteProductById(PRODUCT_ID)).isInstanceOf(EntityNotFoundException.class);
+        assertThatThrownBy(() -> adminCrudService.deleteProductById(PRODUCT_ID))
+                .isInstanceOf(EntityNotFoundException.class);
     }
 
     @Test
@@ -172,7 +174,8 @@ class AdminCrudServiceTest
         var screen = new Language("English", "SCREEN");
         product.setLanguages(Set.of(spoken, screen));
         List<String> screenLanguages = List.of();
-        var request = new ProductUpdateRequest("New title", null, null, null, null, null, null, null, null, null, screenLanguages, null, null);
+        var request = new ProductUpdateRequest("New title", null, null, null, null, null, null, null, null, null,
+                screenLanguages, null, null);
         when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(Optional.of(product));
         when(languageRepository.findByLanguageInAndType(screenLanguages, "SCREEN")).thenReturn(Set.of());
 
@@ -195,8 +198,8 @@ class AdminCrudServiceTest
         var platform = new Platform("PS5");
         var genre = new Genre("Action");
         var spoken = new Language("English", "SPOKEN");
-        var request = new ProductUpdateRequest(null, null, null, null, null, null, null,
-                null, null, List.of("PS5"), null, List.of("English"), List.of("Action"));
+        var request = new ProductUpdateRequest(null, null, null, null, null, null, null, null, null, List.of("PS5"),
+                null, List.of("English"), List.of("Action"));
         when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(Optional.of(product));
         when(platformRepository.findByPlatformIn(request.platforms())).thenReturn(Set.of(platform));
         when(genreRepository.findByGenreIn(request.genres())).thenReturn(Set.of(genre));
@@ -214,10 +217,12 @@ class AdminCrudServiceTest
     @Test
     void updateProductRejectsUnknownId()
     {
-        var request = new ProductUpdateRequest("New title", null, null, null, null, null, null, null, null, null, null, null, null);
+        var request = new ProductUpdateRequest("New title", null, null, null, null, null, null, null, null, null, null,
+                null, null);
         when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> adminCrudService.updateProductById(PRODUCT_ID, request)).isInstanceOf(EntityNotFoundException.class);
+        assertThatThrownBy(() -> adminCrudService.updateProductById(PRODUCT_ID, request))
+                .isInstanceOf(EntityNotFoundException.class);
 
         verify(productRepository, never()).save(any(Product.class));
     }
@@ -226,11 +231,13 @@ class AdminCrudServiceTest
     void updateProductRejectsUnknownPlatform()
     {
         List<String> platforms = List.of("unknown-platform");
-        var request = new ProductUpdateRequest(null, null, null, null, null, null, null, null, null, platforms, null, null, null);
+        var request = new ProductUpdateRequest(null, null, null, null, null, null, null, null, null, platforms, null,
+                null, null);
         when(productRepository.findByProductId(PRODUCT_ID)).thenReturn(Optional.of(new Product()));
         when(platformRepository.findByPlatformIn(platforms)).thenReturn(Set.of());
 
-        assertThatThrownBy(() -> adminCrudService.updateProductById(PRODUCT_ID, request)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> adminCrudService.updateProductById(PRODUCT_ID, request))
+                .isInstanceOf(IllegalArgumentException.class);
 
         verify(productRepository, never()).save(any(Product.class));
     }

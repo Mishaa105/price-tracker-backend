@@ -7,13 +7,13 @@ import io.github.Mishaa105.price_tracker.enums.graphql.PlatformEnum;
 import io.github.Mishaa105.price_tracker.enums.graphql.ProductTypeEnum;
 import io.github.Mishaa105.price_tracker.enums.graphql.SortByEnum;
 import io.github.Mishaa105.price_tracker.enums.regions.Regions;
-import io.github.Mishaa105.price_tracker.infrastructure.saver.playstation.batch.BatchBuilder;
-import io.github.Mishaa105.price_tracker.infrastructure.saver.playstation.batch.BatchSaver;
-import io.github.Mishaa105.price_tracker.infrastructure.saver.playstation.batch.ProductAggregate;
 import io.github.Mishaa105.price_tracker.infrastructure.client.GraphQlUrlBuilder;
 import io.github.Mishaa105.price_tracker.infrastructure.client.PlayStationClient;
 import io.github.Mishaa105.price_tracker.infrastructure.extractor.fetcher.CatalogDataFetcher;
 import io.github.Mishaa105.price_tracker.infrastructure.extractor.fetcher.ProductDataFetcher;
+import io.github.Mishaa105.price_tracker.infrastructure.saver.playstation.batch.BatchBuilder;
+import io.github.Mishaa105.price_tracker.infrastructure.saver.playstation.batch.BatchSaver;
+import io.github.Mishaa105.price_tracker.infrastructure.saver.playstation.batch.ProductAggregate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -59,7 +59,8 @@ public class PlayStationDataUpdateService
                         int offset = 0;
                         while (true)
                         {
-                            String url = graphQlBuilder.buildProductsUrl(productType, platform, sortType, genre, pageSize, offset);
+                            String url = graphQlBuilder.buildProductsUrl(productType, platform, sortType, genre,
+                                    pageSize, offset);
                             String rawJson = playStationClient.getData(url, region.getLocaleHeaderCode());
                             List<String> listOfId = catalogDataFetcher.getListOfProductsId(rawJson);
                             List<ProductResponse> productResponseList = Collections.synchronizedList(new ArrayList<>());
@@ -84,32 +85,31 @@ public class PlayStationDataUpdateService
                                     continue;
                                 }
 
-                                CompletableFuture<Void> future = CompletableFuture.runAsync(() ->
-                                {
+                                CompletableFuture<Void> future = CompletableFuture.runAsync(() -> {
                                     try
                                     {
                                         semaphore.acquire();
                                         Thread.sleep((long) (Math.random() * 100 + 50));
-                                        ProductResponse productResponse = productDataFetcher.getProductResponse(region.getRegionCode(), id);
+                                        ProductResponse productResponse = productDataFetcher
+                                                .getProductResponse(region.getRegionCode(), id);
                                         log.debug("Обработка id {}", id);
                                         if (productResponse != null && productResponse.genresResponse() != null
-                                        && productResponse.languagesResponse() != null && productResponse.mediaResponse() != null
-                                        && productResponse.metadataResponse() != null && productResponse.offerResponse() != null)
+                                                && productResponse.languagesResponse() != null
+                                                && productResponse.mediaResponse() != null
+                                                && productResponse.metadataResponse() != null
+                                                && productResponse.offerResponse() != null)
                                         {
                                             productResponseList.add(productResponse);
-                                        }
-                                        else
+                                        } else
                                         {
                                             log.warn("Сервер вернул null для id {}", id);
                                             listOfErrorId.add(id);
                                         }
-                                    }
-                                    catch (Exception e)
+                                    } catch (Exception e)
                                     {
                                         log.error("Ошибка при обработке id {}", id);
                                         listOfErrorId.add(id);
-                                    }
-                                    finally
+                                    } finally
                                     {
                                         semaphore.release();
                                     }

@@ -2,7 +2,8 @@ package io.github.Mishaa105.price_tracker.infrastructure.client;
 
 import io.github.Mishaa105.price_tracker.constants.GraphQlCategoryGridConstants;
 import io.github.Mishaa105.price_tracker.constants.GraphQlSearchConstants;
-import io.github.Mishaa105.price_tracker.dto.graphql.*;
+import io.github.Mishaa105.price_tracker.dto.graphql.Extensions;
+import io.github.Mishaa105.price_tracker.dto.graphql.PersistedQuery;
 import io.github.Mishaa105.price_tracker.dto.graphql.products.PageArgs;
 import io.github.Mishaa105.price_tracker.dto.graphql.products.ProductVariables;
 import io.github.Mishaa105.price_tracker.dto.graphql.products.SortBy;
@@ -28,7 +29,8 @@ public class GraphQlUrlBuilder
 {
     private final ObjectMapper mapper;
 
-    public String buildProductsUrl(ProductTypeEnum productType, PlatformEnum platform, SortByEnum sortType, GenreEnum genre, int size, int offset)
+    public String buildProductsUrl(ProductTypeEnum productType, PlatformEnum platform, SortByEnum sortType,
+            GenreEnum genre, int size, int offset)
     {
         String baseUrl = GraphQlCategoryGridConstants.BASE_URL;
         String operationName = GraphQlCategoryGridConstants.OPERATION_NAME;
@@ -42,7 +44,8 @@ public class GraphQlUrlBuilder
 
         PersistedQuery persistedQuery = new PersistedQuery(version, hash);
 
-        ProductVariables productVariables = new ProductVariables(productType.getId(), pageArgs, sortBy, filterBy, facetOptions);
+        ProductVariables productVariables = new ProductVariables(productType.getId(), pageArgs, sortBy, filterBy,
+                facetOptions);
         Extensions extensions = new Extensions(persistedQuery);
 
         String variablesJson = mapper.writeValueAsString(productVariables);
@@ -51,10 +54,8 @@ public class GraphQlUrlBuilder
         String encodedVariables = URLEncoder.encode(variablesJson, StandardCharsets.UTF_8);
         String encodedExtensions = URLEncoder.encode(extensionsJson, StandardCharsets.UTF_8);
 
-        String url = baseUrl
-                + "?operationName=" + operationName
-                + "&variables=" + encodedVariables
-                + "&extensions=" + encodedExtensions;
+        String url = baseUrl + "?operationName=" + operationName + "&variables=" + encodedVariables + "&extensions="
+                + encodedExtensions;
 
         log.debug("GraphQL products URL: {}", url);
 
@@ -75,7 +76,8 @@ public class GraphQlUrlBuilder
 
         PersistedQuery persistedQuery = new PersistedQuery(version, hash);
 
-        SearchVariables variables = new SearchVariables(countryCode, languageCode, nextCursor, pageOffset, pageSize, query);
+        SearchVariables variables = new SearchVariables(countryCode, languageCode, nextCursor, pageOffset, pageSize,
+                query);
         Extensions extensions = new Extensions(persistedQuery);
 
         String variablesJson = mapper.writeValueAsString(variables);
@@ -84,10 +86,8 @@ public class GraphQlUrlBuilder
         String encodedVariables = URLEncoder.encode(variablesJson, StandardCharsets.UTF_8);
         String encodedExtensions = URLEncoder.encode(extensionsJson, StandardCharsets.UTF_8);
 
-        String url = baseUrl
-                + "?operationName=" + operationName
-                + "&variables=" + encodedVariables
-                + "&extensions=" + encodedExtensions;
+        String url = baseUrl + "?operationName=" + operationName + "&variables=" + encodedVariables + "&extensions="
+                + encodedExtensions;
 
         log.debug("GraphQL search URL: {}", url);
 

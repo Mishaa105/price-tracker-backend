@@ -1,6 +1,16 @@
 package io.github.Mishaa105.price_tracker.infrastructure.saver.playstation.batch;
 
-import io.github.Mishaa105.price_tracker.entity.*;
+import io.github.Mishaa105.price_tracker.entity.Brand;
+import io.github.Mishaa105.price_tracker.entity.Currency;
+import io.github.Mishaa105.price_tracker.entity.CurrentPrice;
+import io.github.Mishaa105.price_tracker.entity.Genre;
+import io.github.Mishaa105.price_tracker.entity.Language;
+import io.github.Mishaa105.price_tracker.entity.Offer;
+import io.github.Mishaa105.price_tracker.entity.Platform;
+import io.github.Mishaa105.price_tracker.entity.Price;
+import io.github.Mishaa105.price_tracker.entity.Product;
+import io.github.Mishaa105.price_tracker.entity.Publisher;
+import io.github.Mishaa105.price_tracker.entity.StoreClassification;
 import lombok.Getter;
 
 import java.util.ArrayList;

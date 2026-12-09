@@ -14,8 +14,8 @@ public interface WishlistRepository extends JpaRepository<Wishlist, Long>
 {
     @Transactional
     @Modifying
-    @Query(value = "INSERT INTO Wishlist(product_id, user_id, saving_time) VALUES(:productId, :userId, CURRENT_TIMESTAMP ) " +
-            "ON CONFLICT(product_id, user_id) DO NOTHING", nativeQuery = true)
+    @Query(value = "INSERT INTO Wishlist(product_id, user_id, saving_time) VALUES(:productId, :userId, CURRENT_TIMESTAMP ) "
+            + "ON CONFLICT(product_id, user_id) DO NOTHING", nativeQuery = true)
     void addProductToWishlistByUserId(@Param("productId") String productId, @Param("userId") UUID userId);
 
     @Transactional

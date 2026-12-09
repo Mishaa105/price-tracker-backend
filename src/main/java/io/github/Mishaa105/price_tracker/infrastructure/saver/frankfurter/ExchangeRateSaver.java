@@ -26,11 +26,10 @@ public class ExchangeRateSaver
 
             int updatedRows = currencyRepository.updateExchangeRatesByCurrency(currencyName, exchangeRate);
 
-            if(updatedRows > 0)
+            if (updatedRows > 0)
             {
                 log.debug("{} обновлен", currencyName);
-            }
-            else
+            } else
             {
                 Currency currency = new Currency(currencyName);
                 currency.setExchangeRate(BigDecimal.valueOf(exchangeRate));

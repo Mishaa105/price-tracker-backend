@@ -21,7 +21,7 @@ public class MainPageService
         String yearAgoDate = Instant.now().minus(365, ChronoUnit.DAYS).toString();
 
         log.info("Ids for main page successfully received");
-        
+
         return productRepository.getProductIdsForMainPage(yearAgoDate);
     }
 }

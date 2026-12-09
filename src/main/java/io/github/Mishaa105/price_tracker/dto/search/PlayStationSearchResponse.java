@@ -1,3 +1,5 @@
 package io.github.Mishaa105.price_tracker.dto.search;
 
-public record PlayStationSearchResponse (Data data) {}
+public record PlayStationSearchResponse(Data data)
+{
+}
