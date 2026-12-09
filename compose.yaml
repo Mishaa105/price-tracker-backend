@@ -10,7 +10,7 @@ services:
       - POSTGRES_PASSWORD=${DB_PASSWORD}
       - LOG_PATH=/app/logs
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       - pg-data:/var/lib/postgresql/data
     healthcheck:
@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
     init: true
     ports:
-      - "${FRANKFURTER_PORT:-8081}:8080"
+      - "127.0.0.1:${FRANKFURTER_PORT:-8081}:8080"
     environment:
       - DATABASE_URL=sqlite:///data/db.sqlite3
     volumes:
@@ -53,21 +53,37 @@ services:
         condition: service_started
 #    ports:
 #      - "${APP_PORT:-8080}:8080"
+
   frontend:
     build:
       context: ../price-tracker-frontend
     container_name: price-tracker-frontend
+    restart: "no"
+    user: "0:0"
+    volumes:
+      - frontend_dist:/srv/frontend
+    command: npm run build -- --outDir /srv/frontend --emptyOutDir
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: price-tracker-caddy
     restart: unless-stopped
     ports:
-      - "${FRONTEND_PORT:-5173}:5173"
+      - "80:80"
+      - "443:443"
     volumes:
-      - ../price-tracker-frontend:/app
-      - frontend-node-modules:/app/node_modules
-    command: npm run dev -- --host 0.0.0.0
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - frontend_dist:/srv/frontend:ro
+      - caddy_data:/data
+      - caddy_config:/config
     depends_on:
-      - app
-
+      frontend:
+        condition: service_completed_successfully
+      app:
+        condition: service_started
 
 volumes:
   pg-data:
-  frontend-node-modules:
+  frontend_dist:
+  caddy_data:
+  caddy_config:
