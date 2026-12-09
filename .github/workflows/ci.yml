@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Build and start containers
-        run: docker compose up -d --build --wait --wait-timeout 120 postgres-db frankfurter app
+        run: docker compose up -d --build postgres-db frankfurter app
 
       - name: Check containers
         run: docker compose ps
