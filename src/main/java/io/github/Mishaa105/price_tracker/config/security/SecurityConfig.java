@@ -25,27 +25,17 @@ public class SecurityConfig
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService) throws Exception
     {
-        http
-                .csrf(csrf -> csrf.disable())
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/users/**").authenticated()
-                        .requestMatchers("/api/v1/wishlist/**").authenticated()
-                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/auth/**").permitAll()
-                        .requestMatchers("/api/v1/products/**").permitAll()
-                        .requestMatchers("/api/v1/homepage").permitAll()
-                        .requestMatchers("/api/v1/currencies/rates").permitAll()
-                        .requestMatchers("/api/v1/notifications","/api/v1/notifications/**").authenticated()
-                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**"
-                        ).permitAll()
-                        .anyRequest().denyAll()
-                )
-                .addFilterAfter(
-                        new JwtAuthenticationFilter(jwtService),
-                        LogoutFilter.class
-                );
+        http.csrf(csrf -> csrf.disable())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth.requestMatchers("/api/v1/users/**").authenticated()
+                        .requestMatchers("/api/v1/wishlist/**").authenticated().requestMatchers("/api/v1/admin/**")
+                        .hasRole("ADMIN").requestMatchers("/api/v1/auth/**").permitAll()
+                        .requestMatchers("/api/v1/products/**").permitAll().requestMatchers("/api/v1/homepage")
+                        .permitAll().requestMatchers("/api/v1/currencies/rates").permitAll()
+                        .requestMatchers("/api/v1/notifications", "/api/v1/notifications/**").authenticated()
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                        .anyRequest().denyAll())
+                .addFilterAfter(new JwtAuthenticationFilter(jwtService), LogoutFilter.class);
 
         return http.build();
     }

@@ -12,17 +12,19 @@ public record ProductLanguagesResponse(LanguageCache cache)
     {
         return Optional.ofNullable(cache).map(LanguageCache::languageData).map(LanguageData::spokenLanguagesByPlatform)
                 .flatMap(list -> list.stream()
-                        .filter(spokenLanguagesByPlatform
-                                -> platform.getPlatform().equals(spokenLanguagesByPlatform.platform()))
-                        .map(SpokenLanguagesByPlatform::spokenLanguages).findFirst()).orElse(Collections.emptySet());
+                        .filter(spokenLanguagesByPlatform -> platform.getPlatform()
+                                .equals(spokenLanguagesByPlatform.platform()))
+                        .map(SpokenLanguagesByPlatform::spokenLanguages).findFirst())
+                .orElse(Collections.emptySet());
     }
 
     public Set<String> getScreenLanguagesByPlatform(Platform platform)
     {
         return Optional.ofNullable(cache).map(LanguageCache::languageData).map(LanguageData::screenLanguagesByPlatform)
                 .flatMap(set -> set.stream()
-                        .filter(screenLanguagesByPlatform
-                                -> platform.getPlatform().equals(screenLanguagesByPlatform.platform()))
-                        .map(ScreenLanguagesByPlatform::screenLanguages).findFirst()).orElse(Collections.emptySet());
+                        .filter(screenLanguagesByPlatform -> platform.getPlatform()
+                                .equals(screenLanguagesByPlatform.platform()))
+                        .map(ScreenLanguagesByPlatform::screenLanguages).findFirst())
+                .orElse(Collections.emptySet());
     }
 }

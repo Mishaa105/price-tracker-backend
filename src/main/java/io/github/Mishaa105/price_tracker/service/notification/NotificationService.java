@@ -32,12 +32,14 @@ public class NotificationService
         {
             Product product = notification.getProductId();
 
-//            NotificationResponse notificationResponse = new NotificationResponse(notification.getId(), product.getProductId(),
-//                    product.getName(), product.getPreviewUrl(), notification.getOldPrice(),
-//                    notification.getNewPrice(), notification.getCurrency(), notification.getBrand(),
-//                    notification.isRead(), notification.getSavingTime());
+            // NotificationResponse notificationResponse = new
+            // NotificationResponse(notification.getId(), product.getProductId(),
+            // product.getName(), product.getPreviewUrl(), notification.getOldPrice(),
+            // notification.getNewPrice(), notification.getCurrency(),
+            // notification.getBrand(),
+            // notification.isRead(), notification.getSavingTime());
 
-//            notificationResponses.add(notificationResponse);
+            // notificationResponses.add(notificationResponse);
         }
 
         log.info("Notifications successfully received");

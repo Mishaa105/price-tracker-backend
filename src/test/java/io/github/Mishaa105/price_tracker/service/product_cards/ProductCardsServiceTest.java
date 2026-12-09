@@ -41,7 +41,8 @@ class ProductCardsServiceTest
 
         List<ProductCardDto> cards = productCardsService.getProductCards(List.of(productId));
 
-        assertThat(cards).containsExactly(new ProductCardDto("Game", productId, "https://example.com/preview.png", "Standard", platforms, prices));
+        assertThat(cards).containsExactly(new ProductCardDto("Game", productId, "https://example.com/preview.png",
+                "Standard", platforms, prices));
     }
 
     @Test

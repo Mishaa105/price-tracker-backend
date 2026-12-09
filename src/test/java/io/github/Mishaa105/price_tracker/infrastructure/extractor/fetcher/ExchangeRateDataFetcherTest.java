@@ -16,12 +16,14 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class ExchangeRateDataFetcherTest {
+class ExchangeRateDataFetcherTest
+{
     @Mock
     private FrankfurterClient client;
 
     @Test
-    void getExchangeRatesReadsQuotesForCurrentDate() {
+    void getExchangeRatesReadsQuotesForCurrentDate()
+    {
         var fetcher = new ExchangeRateDataFetcher(new ObjectMapper(), client);
         LocalDate dateBeforeCall = LocalDate.now();
         when(client.getExchangeRatesData(anyString())).thenAnswer(call -> {

@@ -14,14 +14,14 @@ public class PriceTrackerApplication
         SpringApplication.run(PriceTrackerApplication.class, args);
     }
 
-//    @Bean
-//    public CommandLineRunner run(PlayStationClient client)
-//    {
-//        return _ ->
-//        {
-//
-//        };
-//
-//        //Большой скрипт и универсальный cache
-//    }
+    // @Bean
+    // public CommandLineRunner run(PlayStationClient client)
+    // {
+    // return _ ->
+    // {
+    //
+    // };
+    //
+    // //Большой скрипт и универсальный cache
+    // }
 }

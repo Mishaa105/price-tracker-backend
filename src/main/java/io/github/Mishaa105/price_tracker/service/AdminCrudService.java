@@ -5,9 +5,21 @@ import io.github.Mishaa105.price_tracker.dto.admin.stats.ProductCountByPlatform;
 import io.github.Mishaa105.price_tracker.dto.admin.stats.ProductCountByRegion;
 import io.github.Mishaa105.price_tracker.dto.admin.stats.Stats;
 import io.github.Mishaa105.price_tracker.dto.users.UserProfileAdminResponse;
-import io.github.Mishaa105.price_tracker.entity.*;
+import io.github.Mishaa105.price_tracker.entity.Genre;
+import io.github.Mishaa105.price_tracker.entity.Language;
+import io.github.Mishaa105.price_tracker.entity.Platform;
+import io.github.Mishaa105.price_tracker.entity.Product;
+import io.github.Mishaa105.price_tracker.entity.Publisher;
+import io.github.Mishaa105.price_tracker.entity.StoreClassification;
+import io.github.Mishaa105.price_tracker.entity.Users;
 import io.github.Mishaa105.price_tracker.enums.auth.Role;
-import io.github.Mishaa105.price_tracker.infrastructure.db.repository.*;
+import io.github.Mishaa105.price_tracker.infrastructure.db.repository.GenreRepository;
+import io.github.Mishaa105.price_tracker.infrastructure.db.repository.LanguageRepository;
+import io.github.Mishaa105.price_tracker.infrastructure.db.repository.PlatformRepository;
+import io.github.Mishaa105.price_tracker.infrastructure.db.repository.ProductRepository;
+import io.github.Mishaa105.price_tracker.infrastructure.db.repository.PublisherRepository;
+import io.github.Mishaa105.price_tracker.infrastructure.db.repository.StoreClassificationRepository;
+import io.github.Mishaa105.price_tracker.infrastructure.db.repository.UsersRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -35,7 +47,8 @@ public class AdminCrudService
 
     public UserProfileAdminResponse getUserProfile(String userEmail)
     {
-        Users user = usersRepository.findByEmail(userEmail).orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+        Users user = usersRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
 
         log.info("User with email {} successfully find", userEmail);
 
@@ -49,7 +62,8 @@ public class AdminCrudService
 
         for (Users user : users)
         {
-            UserProfileAdminResponse userProfile = new UserProfileAdminResponse(user.getUserId(), user.getEmail(), user.getName(), user.getRole());
+            UserProfileAdminResponse userProfile = new UserProfileAdminResponse(user.getUserId(), user.getEmail(),
+                    user.getName(), user.getRole());
             allUserProfiles.add(userProfile);
         }
 
@@ -73,7 +87,8 @@ public class AdminCrudService
 
     public void changeUserRole(String userEmail, Role role)
     {
-        Users user = usersRepository.findByEmail(userEmail).orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+        Users user = usersRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
 
         user.setRole(role);
         usersRepository.save(user);
@@ -98,7 +113,8 @@ public class AdminCrudService
     @Transactional
     public void updateProductById(String productId, ProductUpdateRequest updateRequest)
     {
-        Product product = productRepository.findByProductId(productId).orElseThrow(() -> new EntityNotFoundException("Product not found"));
+        Product product = productRepository.findByProductId(productId)
+                .orElseThrow(() -> new EntityNotFoundException("Product not found"));
 
         if (updateRequest.name() != null)
         {
@@ -137,7 +153,8 @@ public class AdminCrudService
 
         if (updateRequest.storeClassification() != null)
         {
-            StoreClassification storeClassification = storeClassificationRepository.findByType(updateRequest.storeClassification()).orElseThrow();
+            StoreClassification storeClassification = storeClassificationRepository
+                    .findByType(updateRequest.storeClassification()).orElseThrow();
 
             product.setStoreClassification(storeClassification);
         }
@@ -167,7 +184,8 @@ public class AdminCrudService
 
             if (updateRequest.screenLanguages() != null)
             {
-                Set<Language> screenLanguages = languageRepository.findByLanguageInAndType(updateRequest.screenLanguages(), "SCREEN");
+                Set<Language> screenLanguages = languageRepository
+                        .findByLanguageInAndType(updateRequest.screenLanguages(), "SCREEN");
 
                 if (screenLanguages.size() != new HashSet<>(updateRequest.screenLanguages()).size())
                 {
@@ -180,7 +198,8 @@ public class AdminCrudService
 
             if (updateRequest.spokenLanguages() != null)
             {
-                Set<Language> spokenLanguages = languageRepository.findByLanguageInAndType(updateRequest.spokenLanguages(), "SPOKEN");
+                Set<Language> spokenLanguages = languageRepository
+                        .findByLanguageInAndType(updateRequest.spokenLanguages(), "SPOKEN");
 
                 if (spokenLanguages.size() != new HashSet<>(updateRequest.spokenLanguages()).size())
                 {

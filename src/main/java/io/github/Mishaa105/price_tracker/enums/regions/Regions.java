@@ -5,11 +5,8 @@ import lombok.Getter;
 @Getter
 public enum Regions
 {
-    US("/en-us/", "en-US"),
-    TR("/en-tr/", "en-TR"),
-    UA("/ru-ua/", "ru-UA"),
-    IN("/en-in/", "en-IN"),
-    PL("/en-pl/", "en-PL");
+    US("/en-us/", "en-US"), TR("/en-tr/", "en-TR"), UA("/ru-ua/", "ru-UA"), IN("/en-in/", "en-IN"), PL("/en-pl/",
+            "en-PL");
 
     private final String regionCode;
     private final String localeHeaderCode;

@@ -4,7 +4,8 @@ public record ProductMediaResponse(MediaCache cache)
 {
     public String getPreviewUrl()
     {
-        if(cache != null && cache.mediaData() != null && cache.mediaData().media() != null && !cache.mediaData().media().isEmpty())
+        if (cache != null && cache.mediaData() != null && cache.mediaData().media() != null
+                && !cache.mediaData().media().isEmpty())
         {
             return cache.mediaData().media().getLast().url();
         }

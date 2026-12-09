@@ -9,13 +9,14 @@ import java.util.Map;
 @UtilityClass
 public class DynamicNodeParser
 {
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    public <T> void parseAndPut(String key, JsonNode value, Class<T> targetClass, Map<String, T> targetMap , String prefix)
+    public <T> void parseAndPut(String key, JsonNode value, Class<T> targetClass, Map<String, T> targetMap,
+            String prefix)
     {
         if (key.startsWith(prefix))
         {
-            targetMap.put(key, mapper.treeToValue(value, targetClass));
+            targetMap.put(key, MAPPER.treeToValue(value, targetClass));
         }
     }
 }

@@ -17,7 +17,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class ExchangeRateSaverTest {
+class ExchangeRateSaverTest
+{
     @Mock
     private CurrencyRepository currencyRepository;
 
@@ -25,7 +26,8 @@ class ExchangeRateSaverTest {
     private ExchangeRateSaver saver;
 
     @Test
-    void saveExchangeRatesUpdatesKnownCurrencyAndInsertsMissingCurrency() {
+    void saveExchangeRatesUpdatesKnownCurrencyAndInsertsMissingCurrency()
+    {
         var rates = List.of(new Data("EUR", 0.92), new Data("PLN", 3.95));
         when(currencyRepository.updateExchangeRatesByCurrency("EUR", 0.92)).thenReturn(1);
         when(currencyRepository.updateExchangeRatesByCurrency("PLN", 3.95)).thenReturn(0);

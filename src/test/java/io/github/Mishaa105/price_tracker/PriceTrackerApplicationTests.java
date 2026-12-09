@@ -6,10 +6,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @Disabled("Requires a Spring context and a database outside the unit test suite")
 @SpringBootTest
-class PriceTrackerApplicationTests {
+class PriceTrackerApplicationTests
+{
 
-	@Test
-	void contextLoads() {
-	}
+    @Test
+    void contextLoads()
+    {
+    }
 
 }

@@ -37,7 +37,8 @@ public class ProductCardsService
             List<String> platforms = productRepository.getProductPlatformsById(productId);
             List<CurrentPriceDto> currentPrices = productRepository.getProductCurrentPricesForMainPage(productId);
 
-            ProductCardDto productCardDto = new ProductCardDto(name, productId, preview, edition, platforms, currentPrices);
+            ProductCardDto productCardDto = new ProductCardDto(name, productId, preview, edition, platforms,
+                    currentPrices);
             productCardDtoList.add(productCardDto);
         }
 

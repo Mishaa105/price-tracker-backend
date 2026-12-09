@@ -35,8 +35,8 @@ public class ProductPageService
         List<PricePoint> allPrices = productRepository.getProductAllPrices(productId);
         List<CurrentPricePoint> currentPrices = productRepository.getProductCurrentPrices(productId);
 
-        return new ProductPage(productName, description, previewUrl, edition, averageRating,
-                ratingsCount, storeClassification, releaseDate, publisherName, platforms,
-                screenLanguages, spokenLanguages, genres, allPrices, currentPrices);
+        return new ProductPage(productName, description, previewUrl, edition, averageRating, ratingsCount,
+                storeClassification, releaseDate, publisherName, platforms, screenLanguages, spokenLanguages, genres,
+                allPrices, currentPrices);
     }
 }

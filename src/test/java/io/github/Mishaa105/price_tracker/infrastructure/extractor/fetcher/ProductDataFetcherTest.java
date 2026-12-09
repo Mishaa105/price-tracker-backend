@@ -19,7 +19,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class ProductDataFetcherTest {
+class ProductDataFetcherTest
+{
     private static final String REGION = "/en-us/";
     private static final String PRODUCT_ID = "game-first-001";
 
@@ -29,15 +30,17 @@ class ProductDataFetcherTest {
     private ProductDataFetcher fetcher;
 
     @BeforeEach
-    void setUp() {
+    void setUp()
+    {
         var mapper = new ObjectMapper();
-        fetcher = new ProductDataFetcher(client, new ProductOfferExtractor(mapper),
-                new ProductMediaExtractor(mapper), new ProductMetadataExtractor(mapper),
-                new ProductLanguagesExtractor(mapper), new ProductGenresExtractor(mapper));
+        fetcher = new ProductDataFetcher(client, new ProductOfferExtractor(mapper), new ProductMediaExtractor(mapper),
+                new ProductMetadataExtractor(mapper), new ProductLanguagesExtractor(mapper),
+                new ProductGenresExtractor(mapper));
     }
 
     @Test
-    void getProductResponseReadsEmbeddedProductSections() {
+    void getProductResponseReadsEmbeddedProductSections()
+    {
         var page = Jsoup.parse("""
                 <script id="env:offers">
                   {"args":{"productId":"game-first-001"},"cache":{
@@ -68,12 +71,11 @@ class ProductDataFetcherTest {
         ProductResponse response = fetcher.getProductResponse(REGION, PRODUCT_ID);
 
         assertThat(response.offerResponse().getId()).isEqualTo(PRODUCT_ID);
-        assertThat(response.offerResponse().getListOfAvailablePriceData()).singleElement()
-                .satisfies(price -> {
-                    assertThat(price.basePriceValue()).isEqualTo(3999);
-                    assertThat(price.discountedValue()).isEqualTo(1999);
-                    assertThat(price.currencyCode()).isEqualTo("USD");
-                });
+        assertThat(response.offerResponse().getListOfAvailablePriceData()).singleElement().satisfies(price -> {
+            assertThat(price.basePriceValue()).isEqualTo(3999);
+            assertThat(price.discountedValue()).isEqualTo(1999);
+            assertThat(price.currencyCode()).isEqualTo("USD");
+        });
         assertThat(response.mediaResponse().getPreviewUrl()).isEqualTo("https://example.com/cover.jpg");
         assertThat(response.metadataResponse().getPlatforms()).containsExactly("PS5");
         assertThat(response.genresResponse().getGenres()).containsExactly("Action");
@@ -81,7 +83,8 @@ class ProductDataFetcherTest {
     }
 
     @Test
-    void getProductResponseLeavesMalformedOrMissingSectionsEmpty() {
+    void getProductResponseLeavesMalformedOrMissingSectionsEmpty()
+    {
         var page = Jsoup.parse("""
                 <script id="env:offers">{"originalPriceFormatted":</script>
                 <script id="env:genres">
@@ -98,7 +101,8 @@ class ProductDataFetcherTest {
     }
 
     @Test
-    void getProductResponseReturnsNullWhenPageIsUnavailable() {
+    void getProductResponseReturnsNullWhenPageIsUnavailable()
+    {
         when(client.loadHtmlPage(REGION, JsoupClient.RequestType.PRODUCT, PRODUCT_ID)).thenReturn(null);
 
         ProductResponse response = fetcher.getProductResponse(REGION, PRODUCT_ID);

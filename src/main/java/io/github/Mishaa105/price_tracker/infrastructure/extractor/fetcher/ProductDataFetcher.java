@@ -2,7 +2,11 @@ package io.github.Mishaa105.price_tracker.infrastructure.extractor.fetcher;
 
 import io.github.Mishaa105.price_tracker.dto.product.ProductResponse;
 import io.github.Mishaa105.price_tracker.infrastructure.client.JsoupClient;
-import io.github.Mishaa105.price_tracker.infrastructure.extractor.impl.*;
+import io.github.Mishaa105.price_tracker.infrastructure.extractor.impl.ProductGenresExtractor;
+import io.github.Mishaa105.price_tracker.infrastructure.extractor.impl.ProductLanguagesExtractor;
+import io.github.Mishaa105.price_tracker.infrastructure.extractor.impl.ProductMediaExtractor;
+import io.github.Mishaa105.price_tracker.infrastructure.extractor.impl.ProductMetadataExtractor;
+import io.github.Mishaa105.price_tracker.infrastructure.extractor.impl.ProductOfferExtractor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jsoup.nodes.Document;
@@ -32,12 +36,9 @@ public class ProductDataFetcher
         if (htmlDocument != null)
         {
 
-            return new ProductResponse(
-                    offerExtractor.getResponse(htmlDocument),
-                    mediaExtractor.getResponse(htmlDocument),
-                    metadataExtractor.getResponse(htmlDocument),
-                    genresExtractor.getResponse(htmlDocument),
-                    languagesExtractor.getResponse(htmlDocument));
+            return new ProductResponse(offerExtractor.getResponse(htmlDocument),
+                    mediaExtractor.getResponse(htmlDocument), metadataExtractor.getResponse(htmlDocument),
+                    genresExtractor.getResponse(htmlDocument), languagesExtractor.getResponse(htmlDocument));
         }
 
         log.warn("Html документ продукта с ID {} пуст", id);

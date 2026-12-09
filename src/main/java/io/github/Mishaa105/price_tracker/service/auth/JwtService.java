@@ -26,7 +26,8 @@ public class JwtService
         Instant creationTime = Instant.now();
         Instant expirationTime = creationTime.plusSeconds(900);
 
-        return Jwts.builder().subject(userId).claim("role", userRole).issuedAt(Date.from(creationTime)).expiration(Date.from(expirationTime)).signWith(secretKey).compact();
+        return Jwts.builder().subject(userId).claim("role", userRole).issuedAt(Date.from(creationTime))
+                .expiration(Date.from(expirationTime)).signWith(secretKey).compact();
     }
 
     public Claims validateToken(String token)

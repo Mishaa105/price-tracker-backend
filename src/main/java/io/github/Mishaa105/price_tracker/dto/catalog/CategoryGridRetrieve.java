@@ -7,11 +7,10 @@ public record CategoryGridRetrieve(List<Concept> concepts, List<Concept> product
 {
     public List<Concept> getListOfProducts()
     {
-        if(concepts != null && !concepts.isEmpty())
+        if (concepts != null && !concepts.isEmpty())
         {
             return concepts;
-        }
-        else if(products != null &&  !products.isEmpty())
+        } else if (products != null && !products.isEmpty())
         {
             return products;
         }

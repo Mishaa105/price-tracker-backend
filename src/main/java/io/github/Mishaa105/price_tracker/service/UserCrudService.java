@@ -34,14 +34,13 @@ public class UserCrudService
     {
         Users user = usersRepository.findById(userId).orElseThrow();
 
-        //TODO Собственное исключение
+        // TODO Собственное исключение
         if (usersRepository.existsByEmail(email))
         {
             throw new IllegalArgumentException("User with email " + email + " already exists");
         }
 
         user.setEmail(email);
-
 
         usersRepository.save(user);
 

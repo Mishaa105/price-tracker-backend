@@ -19,7 +19,7 @@ public abstract class AbstractHtmlJsonExtractor<T> implements Extractor<T>
     @Override
     public String extractJson(Document htmlDoc)
     {
-        if(htmlDoc == null)
+        if (htmlDoc == null)
         {
             log.error("Переданный html равен null");
             return null;
@@ -29,7 +29,7 @@ public abstract class AbstractHtmlJsonExtractor<T> implements Extractor<T>
 
         Element data = htmlDoc.selectFirst(getScript());
 
-        if(data != null)
+        if (data != null)
         {
             log.info("Нашли нужный json. Extractor завершил работу");
             return data.html().trim();
@@ -43,7 +43,7 @@ public abstract class AbstractHtmlJsonExtractor<T> implements Extractor<T>
     {
         log.info("Началась десериализация");
 
-        if(jsonString == null)
+        if (jsonString == null)
         {
             log.error("На вход в десериализатор пришла строка равная null");
             return null;
@@ -54,8 +54,7 @@ public abstract class AbstractHtmlJsonExtractor<T> implements Extractor<T>
             T response = mapper.readValue(jsonString, getTargetClass());
             log.info("Десериализация завершена успешно");
             return response;
-        }
-        catch (tools.jackson.core.JacksonException e)
+        } catch (tools.jackson.core.JacksonException e)
         {
             log.error("Ошибка при десериализации JSON", e);
             return null;
@@ -67,7 +66,7 @@ public abstract class AbstractHtmlJsonExtractor<T> implements Extractor<T>
     {
         String jsonData = extractJson(htmlDocument);
 
-        if(jsonData != null)
+        if (jsonData != null)
         {
             return deserialize(jsonData);
         }
