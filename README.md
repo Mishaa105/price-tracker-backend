@@ -14,14 +14,12 @@
 
     Создать удобный и современный трекер цен для пользователя из России
 
-
-
-## Стек (In progress)
+## Стек
 
 * **Backend Core:** Java 25, Spring Boot 4
 * **Database:** PostgreSQL, Hibernate
 * **Libraries & Utilities:** Jsoup, Jackson, Lombok
-* **Frontend:** 
+* **Frontend:** React, TypeScript, Vite
 * **Infrastructure:** Docker, Git, Maven
 ## Пользовательские сценарии
 
@@ -109,146 +107,7 @@ flowchart LR
 
 ## Проектирование данных
 
-```mermaid
-erDiagram
-    USERS {
-        UUID user_id PK
-        VARCHAR(255) email
-        VARCHAR(255) password
-        VARCHAR(255) name
-    }
-
-    WISHLIST {
-        BIGINT id PK
-        TIMESTAMP saving_time
-        UUID user_id FK
-        VARCHAR(255) product_id FK
-    }
-
-    PRODUCTS {
-        VARCHAR(255) product_id PK
-        VARCHAR(255) name
-        VARCHAR(255) invariant_name
-        VARCHAR(255) preview_url
-        TEXT description
-        VARCHAR(255) edition
-        VARCHAR(255) release_date
-        NUMERIC(3,2) average_rating
-        INT ratings_count
-        INT store_classification_id FK
-        INT publisher_name_id FK
-    }
-
-    PUBLISHERS {
-        INT id PK
-        VARCHAR(255) name
-    }
-
-    STORE_CLASSIFICATIONS {
-        INT id PK
-        VARCHAR(255) type
-    }
-
-    BRANDS {
-        INT id PK
-        VARCHAR(255) brand
-    }
-
-    CURRENCIES {
-        INT id PK
-        VARCHAR(255) currency
-        NUMERIC(12,4) exchangeRate
-    }
-
-    OFFERS {
-        INT id PK
-        VARCHAR(255) offer_name
-        VARCHAR(255) start_date
-        VARCHAR(255) end_date
-    }
-
-    GENRES {
-        INT id PK
-        VARCHAR(255) genre
-    }
-
-    LANGUAGES {
-        INT id PK
-        VARCHAR(255) language
-        VARCHAR(255) type
-    }
-
-    PLATFORMS {
-        INT id PK
-        VARCHAR(255) platform
-    }
-
-    CURRENT_PRICES {
-        BIGINT id PK
-        INT original_price
-        INT discount_price
-        INT branding_id FK
-        INT currency_id FK
-        INT offer_id FK
-        VARCHAR(255) product_id FK
-    }
-
-    ALL_PRICES {
-        BIGINT id PK
-        INT original_price
-        INT discount_price
-        INT branding_id FK
-        INT currency_id FK
-        DATE saving_time
-        INT offer_id FK
-        VARCHAR(255) product_id FK
-    }
-
-    PRODUCT_PLATFORMS {
-        VARCHAR(255) product_id PK
-        INT platform_id PK
-    }
-
-    PRODUCT_LANGUAGES {
-        VARCHAR(255) product_id PK
-        INT language_id PK
-    }
-
-    PRODUCT_GENRES {
-        VARCHAR(255) product_id PK
-        INT genre_id PK
-    }
-
-    %% Связи пользователей и списка желаемого
-    USERS ||--o{ WISHLIST : "has"
-    PRODUCTS ||--o{ WISHLIST : "inWishlist"
-
-    %% Связи справочников с товарами
-    PUBLISHERS ||--o{ PRODUCTS : "publishes"
-    STORE_CLASSIFICATIONS ||--o{ PRODUCTS : "classifies"
-
-    %% Связи M2M через промежуточные таблицы
-    PRODUCTS ||--o{ PRODUCT_PLATFORMS : "has"
-    PLATFORMS ||--o{ PRODUCT_PLATFORMS : "includes"
-
-    PRODUCTS ||--o{ PRODUCT_LANGUAGES : "has"
-    LANGUAGES ||--o{ PRODUCT_LANGUAGES : "includes"
-
-    PRODUCTS ||--o{ PRODUCT_GENRES : "has"
-    GENRES ||--o{ PRODUCT_GENRES : "includes"
-
-    %% Связи текущих цен
-    BRANDS ||--o{ CURRENT_PRICES : "offerBrand"
-    CURRENCIES ||--o{ CURRENT_PRICES : "priceCurrencyCode"
-    OFFERS ||--o{ CURRENT_PRICES : "offer"
-    PRODUCTS ||--o{ CURRENT_PRICES : "product"
-
-    %% Связи истории цен
-    BRANDS ||--o{ ALL_PRICES : "offerBrand"
-    CURRENCIES ||--o{ ALL_PRICES : "priceCurrencyCode"
-    OFFERS ||--o{ ALL_PRICES : "offer"
-    PRODUCTS ||--o{ ALL_PRICES : "product"
-```
+![ER-диаграмма базы данных](docs/er-diagram.png)
 
 Выбранная структура выдержит нагрузку, так как данные, к которым пользователь часто обращается, и данные, которые хранят историческую информацию, разделены по таблицам, поля, по которым будет осуществляться поиск или сортировка проиндексированы, также реализовано сохранение батчами, поэтому база данных не будет нагружена тысячами SQL-запросами. Все это позволяет программе работать с высоким уровнем производительности и без перегрузок.
 
@@ -338,7 +197,7 @@ flowchart LR
 ```
 ## Контракты API
 
-| Метод | Эндпоинт | Описание | Задержка сервера |
+| Метод | Эндпоинт | Описание | Целевое время ответа сервера |
 | :---: | :--- | :--- | :---: |
 | **Публичный каталог** | | | |
 | `GET` | `/api/v1/homepage` | [MVP] Получение данных для главной страницы | `< 50 мс` |
